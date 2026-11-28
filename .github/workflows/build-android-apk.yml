@@ -35,9 +35,7 @@ jobs:
           SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/lib/android-sdk}}
           echo "java=$JAVA_HOME_DIR sdk=$SDK"
           f=~/.config/godot/editor_settings-4.tres
-          [ -f $f ] || echo '[gd_resource type="EditorSettings" format=3]
-
-[resource]' > $f
+          [ -f $f ] || printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n' > $f
           sed -i '/export\/android\/\(java_sdk_path\|android_sdk_path\)/d' $f
           echo "export/android/java_sdk_path = \"$JAVA_HOME_DIR\"" >> $f
           echo "export/android/android_sdk_path = \"$SDK\"" >> $f
