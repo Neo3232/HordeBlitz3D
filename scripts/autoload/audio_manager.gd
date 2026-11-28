@@ -9,8 +9,8 @@ const SFX_PATHS := {
 	"orbital_laser": "res://assets/audio/sfx/explosionCrunch_000.ogg",
 	"enemy_hit": "res://assets/audio/sfx/impactGeneric_light_001.ogg",
 	"enemy_die": "res://assets/audio/sfx/impactPunch_heavy_000.ogg",
-	"xp_pickup": "res://assets/audio/sfx/confirmation_001.ogg",
-	"level_up": "res://assets/audio/sfx/maximize_006.ogg",
+	"xp_pickup": "res://assets/audio/sfx/confirmation_001.wav",
+	"level_up": "res://assets/audio/sfx/maximize_006.wav",
 	"player_hit": "res://assets/audio/sfx/impactMining_004.ogg",
 	"boss_roar": "res://assets/audio/sfx/lowFrequency_explosion_000.ogg",
 }

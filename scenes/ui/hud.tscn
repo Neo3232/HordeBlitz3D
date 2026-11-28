@@ -11,9 +11,9 @@ script = ExtResource("1")
 anchors_preset = 10
 anchor_right = 1.0
 offset_left = 20.0
-offset_top = 24.0
+offset_top = 64.0
 offset_right = -20.0
-offset_bottom = 220.0
+offset_bottom = 260.0
 theme_override_constants/separation = 10
 
 [node name="XPBar" type="ProgressBar" parent="TopHUD"]
@@ -139,7 +139,7 @@ anchor_bottom = 0.5
 offset_left = -310.0
 offset_top = -220.0
 offset_right = 310.0
-offset_bottom = 220.0
+offset_bottom = 260.0
 theme_override_constants/separation = 26
 
 [node name="Title" type="Label" parent="SplashScreen/VBox"]

@@ -10,6 +10,7 @@ config/description="3D Top-Down Mobile Horde-Survival Roguelike (Portrait 9:16, 
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.3", "Mobile")
 
+
 [autoload]
 
 ObjectPooler="*res://scripts/autoload/object_pooler.gd"
@@ -38,8 +39,8 @@ pointing/emulate_touch_from_mouse=true
 3d_physics/layer_5="Environment"
 
 [rendering]
-textures/vram_compression/import_etc2_astc=true
 
+textures/vram_compression/import_etc2_astc=true
 renderer/rendering_method="mobile"
 renderer/rendering_method.mobile="mobile"
 anti_aliasing/quality/msaa_3d=1
