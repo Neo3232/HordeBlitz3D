@@ -1,0 +1,75 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-android:
+    name: Export HordeBlitz3D APK
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate Android Debug Keystore
+        run: |
+          mkdir -p build /root/.android
+          keytool -keyalg RSA -genkeypair -alias androiddebugkey \
+            -keypass android -keystore /root/.android/debug.keystore \
+            -storepass android -dname "CN=Android Debug,O=Android,C=US" \
+            -validity 9999 -deststoretype pkcs12
+
+      - name: Setup Godot templates and Android settings
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates ~/.config/godot
+          cp -r /root/.local/share/godot/export_templates/* ~/.local/share/godot/export_templates/
+          ls ~/.local/share/godot/export_templates/*
+          ls /root/.config/godot/ || true
+          cp /root/.config/godot/editor_settings-4.tres ~/.config/godot/ 2>/dev/null || true
+          JAVA_HOME_DIR=$(dirname $(dirname $(readlink -f $(which java))))
+          SDK=${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/lib/android-sdk}}
+          echo "java=$JAVA_HOME_DIR sdk=$SDK"
+          f=~/.config/godot/editor_settings-4.tres
+          [ -f $f ] || printf '[gd_resource type="EditorSettings" format=3]\n\n[resource]\n' > $f
+          sed -i '/export\/android\/\(java_sdk_path\|android_sdk_path\)/d' $f
+          echo "export/android/java_sdk_path = \"$JAVA_HOME_DIR\"" >> $f
+          echo "export/android/android_sdk_path = \"$SDK\"" >> $f
+          echo 'export/android/debug_keystore = "/root/.android/debug.keystore"' >> $f
+          echo 'export/android/debug_keystore_user = "androiddebugkey"' >> $f
+          echo 'export/android/debug_keystore_pass = "android"' >> $f
+          ls $SDK $SDK/build-tools $SDK/platforms 2>&1 | head -20
+          cp $f ~/.config/godot/editor_settings-4.3.tres
+          mkdir -p ~/.local/share/godot/keystores && cp /root/.android/debug.keystore ~/.local/share/godot/keystores/debug.keystore
+          ls -la ~/.config/godot /root/.android
+          cat $f
+
+      - name: Install Android platform and build tools
+        run: |
+          yes | /usr/lib/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/lib/android-sdk "platforms;android-34" "build-tools;34.0.0" 2>&1 | tail -5 || true
+          ls /usr/lib/android-sdk/platforms /usr/lib/android-sdk/build-tools /usr/lib/android-sdk/cmdline-tools
+
+      - name: Import Project Assets (Headless)
+        run: |
+          godot --headless --import --quit || true
+
+      - name: Export Android Debug APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /root/.android/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
+        run: |
+          mkdir -p build
+          godot --headless --verbose --export-debug "Android" build/HordeBlitz3D.apk
+          ls -lh build/HordeBlitz3D.apk
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: HordeBlitz3D-APK
+          path: build/HordeBlitz3D.apk
+          if-no-files-found: error
