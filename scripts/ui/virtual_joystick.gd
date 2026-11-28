@@ -28,11 +28,11 @@ func _gui_input(event: InputEvent) -> void:
 		elif not event.pressed and event.index == _touch_index:
 			_reset_stick()
 	elif event is InputEventScreenDrag and event.index == _touch_index:
-		var delta_vec := event.position - _base_pos
+		var delta_vec: Vector2 = event.position - _base_pos
 		if delta_vec.length() > max_radius:
 			delta_vec = delta_vec.normalized() * max_radius
 		_knob_pos = _base_pos + delta_vec
-		var norm := delta_vec / max_radius
+		var norm: Vector2 = delta_vec / max_radius
 		_output = norm if norm.length() >= deadzone else Vector2.ZERO
 		queue_redraw()
 

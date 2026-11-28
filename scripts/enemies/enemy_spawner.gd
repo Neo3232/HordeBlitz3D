@@ -37,7 +37,7 @@ func _process(delta: float) -> void:
 
 	# Exponential horde density over time
 	var minutes := GameManager.elapsed_time / 60.0
-	var spawn_interval := max(0.18, 1.15 * pow(0.76, minutes))
+	var spawn_interval: float = max(0.18, 1.15 * pow(0.76, minutes))
 	var batch_size := int(clamp(2.0 + floor(minutes * 2.5), 2.0, 12.0))
 	_spawn_timer = spawn_interval
 

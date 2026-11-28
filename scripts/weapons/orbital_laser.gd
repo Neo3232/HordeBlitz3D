@@ -38,7 +38,7 @@ func _trigger_orbital_strikes() -> void:
 		var victims: Array = ws.crowd_manager.query_enemies_in_radius(pos, strike_radius)
 		for enemy in victims:
 			if enemy.has_method("take_damage"):
-				var push := (enemy.global_position - pos).normalized() * 5.0
+				var push: Vector2 = (enemy.global_position - pos).normalized() * 5.0
 				enemy.take_damage(strike_damage, push, true, ws, "ZAP ")
 		ws.spawn_hit_vfx(pos + Vector3(0, 0.5, 0), Color(0.1, 0.95, 1.0))
 
