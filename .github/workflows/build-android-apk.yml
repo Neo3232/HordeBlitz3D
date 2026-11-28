@@ -45,6 +45,11 @@ jobs:
           ls $SDK $SDK/build-tools $SDK/platforms 2>&1 | head -20
           cat $f
 
+      - name: Install Android platform and build tools
+        run: |
+          yes | /usr/lib/android-sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/lib/android-sdk "platforms;android-34" "build-tools;34.0.0" 2>&1 | tail -5 || true
+          ls /usr/lib/android-sdk/platforms /usr/lib/android-sdk/build-tools /usr/lib/android-sdk/cmdline-tools
+
       - name: Import Project Assets (Headless)
         run: |
           godot --headless --import --quit || true
