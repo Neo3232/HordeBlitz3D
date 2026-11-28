@@ -43,6 +43,9 @@ jobs:
           echo 'export/android/debug_keystore_user = "androiddebugkey"' >> $f
           echo 'export/android/debug_keystore_pass = "android"' >> $f
           ls $SDK $SDK/build-tools $SDK/platforms 2>&1 | head -20
+          cp $f ~/.config/godot/editor_settings-4.3.tres
+          mkdir -p ~/.local/share/godot/keystores && cp /root/.android/debug.keystore ~/.local/share/godot/keystores/debug.keystore
+          ls -la ~/.config/godot /root/.android
           cat $f
 
       - name: Install Android platform and build tools
