@@ -1,0 +1,46 @@
+; Engine configuration file.
+; Godot 4.3+ Mobile Horde-Survival Roguelike Prototype — HordeBlitz3D
+
+config_version=5
+
+[application]
+
+config/name="HordeBlitz3D"
+config/description="3D Top-Down Mobile Horde-Survival Roguelike (Portrait 9:16, Boids Crowd AI, Object Pooling)"
+run/main_scene="res://scenes/main.tscn"
+config/features=PackedStringArray("4.3", "Mobile")
+
+[autoload]
+
+ObjectPooler="*res://scripts/autoload/object_pooler.gd"
+GameManager="*res://scripts/autoload/game_manager.gd"
+AudioManager="*res://scripts/autoload/audio_manager.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/resizable=true
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=1
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
+
+[layer_names]
+
+3d_physics/layer_1="Player"
+3d_physics/layer_2="Enemies"
+3d_physics/layer_3="Projectiles"
+3d_physics/layer_4="Pickups"
+3d_physics/layer_5="Environment"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+renderer/rendering_method.mobile="mobile"
+anti_aliasing/quality/msaa_3d=1
+lights_and_shadows/directional_shadow/size=2048
+environment/defaults/default_clear_color=Color(0.18, 0.24, 0.16, 1)
